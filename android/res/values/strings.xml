@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="app_name">PPSSPP</string>
-    <string name="shortcut_name">PPSSPP game</string>
+    <string name="app_name">Pocket play</string>
+    <string name="shortcut_name">Pocket play game</string>
 
 </resources>

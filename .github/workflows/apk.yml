@@ -19,6 +19,12 @@ jobs:
         run: |
           find android -name AndroidManifest.xml -exec sed -i 's/android:label="@string\/app_name"/android:label="Pocket Play"/g' {} +
           grep -r 'android:label="Pocket Play"' android
+      - name: Change icon
+        run: |
+          mkdir -p android/res/drawable-nodpi
+          cp "$(find . -maxdepth 1 -iname 'icon.png' | head -n 1)" android/res/drawable-nodpi/pocket_icon.png
+          find android -name AndroidManifest.xml -exec sed -i -E 's#android:(icon|roundIcon)="[^"]*"#android:\1="@drawable/pocket_icon"#g' {} +
+          grep -r '@drawable/pocket_icon' android
       - run: bash ./gradlew assembleNormalDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:

@@ -21,8 +21,10 @@ jobs:
           grep -r 'android:label="Pocket Play"' android
       - name: Change icon
         run: |
+          ICON="$(find . -maxdepth 1 -type f \( -iname 'icon*.png' -o -iname 'file_*.png' \) | head -n 1)"
+          if [ -z "$ICON" ]; then echo "No picture found. Files here:"; ls; exit 1; fi
           mkdir -p android/res/drawable-nodpi
-          cp "$(find . -maxdepth 1 -iname 'icon.png' | head -n 1)" android/res/drawable-nodpi/pocket_icon.png
+          cp "$ICON" android/res/drawable-nodpi/pocket_icon.png
           find android -name AndroidManifest.xml -exec sed -i -E 's#android:(icon|roundIcon)="[^"]*"#android:\1="@drawable/pocket_icon"#g' {} +
           grep -r '@drawable/pocket_icon' android
       - run: bash ./gradlew assembleNormalDebug --stacktrace

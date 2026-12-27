@@ -27,9 +27,4 @@ jobs:
           cp "$ICON" android/res/drawable-nodpi/pocket_icon.png
           find android -name AndroidManifest.xml -exec sed -i -E 's#android:(icon|roundIcon)="[^"]*"#android:\1="@drawable/pocket_icon"#g' {} +
           grep -r '@drawable/pocket_icon' android
-      - run: bash ./gradlew assembleNormalDebug --stacktrace
-      - uses: actions/upload-artifact@v4
-        with:
-          name: PocketPlay-APK
-          path: '**/*.apk'
-          if-no-files-found: error
+      - name: Startup sc

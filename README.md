@@ -1,7 +1,7 @@
-PPSSPP - a fast and portable PSP emulator
+Pocket play- a fast and portable PSP emulator
 =========================================
 
-Created by Henrik Rydgård
+Created by Valentine ojiemhenke 
 
 Additional code by many contributors, see the Credits screen
 

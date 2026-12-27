@@ -15,6 +15,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Rename app
+        run: |
+          find android -name AndroidManifest.xml -exec sed -i 's/android:label="@string\/app_name"/android:label="Pocket Play"/g' {} +
+          grep -r 'android:label="Pocket Play"' android
       - run: bash ./gradlew assembleNormalDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
